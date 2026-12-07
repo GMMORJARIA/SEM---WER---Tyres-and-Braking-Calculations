@@ -1,0 +1,8 @@
+Parameter,Front,Rear,Unit
+Disc Outer Diameter,160,160,mm
+Modelled Disc Thickness,3,3,mm
+Effective Braking Radius,65,65,mm
+Caliper Piston Diameter,25,25,mm
+Effective Clamping Area,981.748,981.748,mm^2
+Required Hydraulic Pressure,48.276,28.231,bar
+Required Master Cylinder Stroke,3.862,2.957,mm

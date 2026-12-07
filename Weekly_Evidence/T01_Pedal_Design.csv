@@ -1,0 +1,11 @@
+Parameter,Value,Unit
+Front MC Bore,14,mm
+Rear MC Bore,16,mm
+Foot Lever Length,200,mm
+Actuator Lever Length,23,mm
+Pedal Ratio,8.696,[-]
+Front Brake Torque Bias,63.1,%
+Rear Brake Torque Bias,36.9,%
+Required Pedal Force,150.74,N
+Required Pedal Travel,30.175,mm
+Pedal Contact Area,3000,mm^2
