@@ -1,0 +1,2 @@
+Material,Diameter_mm,NominalFoS,BaselineFoS,SmallFilletFoS,SegmentMass_g,MassSaving_pct,RelativeEI,RelativeDeflection,StrengthMargin_MPa,BaselineStatus,SmallFilletStatus,MaxDeflection_mm,HubInclination_deg,Misalignment_arcmin,DeflectionReduction_pct,Bearing,StaticBearingFactor,AlignmentStatus,ScreeningCandidate
+EN24V,15,5.41088072272118,3.08720743829969,2.25436855148199,110.976760488059,-56.25,2.44140625,0.4096,294.058053799012,MEETS TARGET,MEETS TARGET,0.242272994419507,0.215397227725686,6.89274375901289,59.04,6002-2RSH/C3,1.91329092009973,WITHIN REFERENCE RANGE,1

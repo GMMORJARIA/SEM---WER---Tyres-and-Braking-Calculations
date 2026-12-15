@@ -1,0 +1,111 @@
+%% Warwick Eco Racing | ES410
+% Front Wheel and Spindle Feasibility Study
+% Author: Gauri Morjaria
+% Date: 15/12/2026
+%
+% Objectives:
+% 1. Assess suitability of the proposed wheel assembly.
+% 2. Determine critical spindle loading conditions.
+% 3. Investigate alternative bearing configurations.
+% 4. Establish geometric and material requirements.
+% 5. Support component procurement decisions.
+
+clear;
+clc;
+close all;
+
+%% SP01.1 - Vehicle Parameters
+
+% Mass properties
+m_vehicle = 125;               % Vehicle mass [kg]
+m_driver  = 70;                % Driver mass [kg]
+m_total   = m_vehicle + m_driver; % Laden mass [kg]
+
+% Environmental parameters
+g = 9.81;                      % Gravity [m/s^2]
+
+% Vehicle geometry
+L  = 1.700;                    % Wheelbase [m]
+lf = 0.850;                    % CoG to front axle [m]
+lr = 0.850;                    % CoG to rear axle [m]
+h  = 0.450;                    % CoG height [m]
+
+tf = 1.075;                    % Front track width [m]
+tr = 0.800;                    % Rear track width [m]
+%% SP01.2 - Wheel Specifications
+
+% Manufacturer: CMPO
+% Part Number: WHLF149
+% PLU: 24781
+% Original Application: Lexmoto Urban 125
+% Source: https://www.cmpoparts.com/part/WHLF149
+
+% Wheel geometry
+D_rim = 16 * 0.0254;          % Rim diameter [m]
+W_rim = 2.15 * 0.0254;        % Rim width [m]
+d_spindle_OEM = 12e-3;        % Original spindle diameter [m]
+
+% Wheel load capacity
+F_rim_max = 1550;             % Manufacturer listed load [N]
+
+% Hub geometry - supplier terminology
+hub_LH_inner = 36e-3;         % L/H hub inner [m]
+hub_LH_outer = 42e-3;         % L/H hub outer [m]
+
+% Brake disc mounting
+bolt_offset = 76.5e-3;        % Listed bolt offset [m]
+n_disc_bolts = 3;             % Brake disc bolts [-]
+n_studs = 5;                  % Listed number of studs [-]
+
+% Unconfirmed geometry
+ET_wheel = NaN;               % Wheel offset [m]
+
+%% SP01.3 - Tyre Specifications
+
+% Manufacturer: Heidenau
+% Model: K63 OMR 90/80-16 52J TL Reinforced
+
+% Tyre geometry
+W_tyre = 90e-3;               % Nominal tyre width [m]
+AR = 0.80;                    % Aspect ratio [-]
+D_tyre = 550e-3;              % Manufacturer diameter [m]
+R_tyre = D_tyre/2;            % Unloaded tyre radius [m]
+
+% Load capacity
+m_tyre_max = 200;             % Load index 52 [kg]
+F_tyre_max = m_tyre_max*g;    % Tyre load capacity [N]
+
+% Permissible rim dimensions
+W_rim_min = 1.85*0.0254;      % Minimum rim width [m]
+W_rim_max = 2.50*0.0254;      % Maximum rim width [m]
+%% SP01.3 - Original Vehicle Application
+
+% Lexmoto Urban 125 - LJ125T-16
+m_scooter = 111;               % Running mass [kg]
+m_rider = 70;                  % Assumed rider mass [kg]
+m_scooter_max = 261;           % Maximum laden mass [kg]
+
+n_scooter = 2;                 % Number of wheels [-]
+n_WER = 4;                     % Number of wheels [-]
+%% SP01.4 - Bearing and Spindle Geometry
+
+% Proposed upright interface
+D_upright = 17e-3;             % Upright interface diameter [m] TBC
+
+% Existing bearing - 6201-2RS
+d_ID_1 = 12e-3;                % Internal diameter [m]
+d_OD_1 = 32e-3;                % External diameter [m]
+B_1 = 10e-3;                   % Bearing width [m]
+
+% Alternative bearing - 6002-2RS
+d_ID_2 = 15e-3;                % Internal diameter [m]
+d_OD_2 = 32e-3;                % External diameter [m]
+B_2 = 9e-3;                    % Bearing width [m]
+
+% Candidate spindle diameters
+d_spindle = [12 15 17]*1e-3;   % Diameter investigation [m]
+
+% Preliminary geometry
+e = 50e-3;                     % Spindle overhang [m]
+L_bearing = 60e-3;             % Bearing separation [m]
+r_fillet = 1e-3;               % Shoulder fillet radius [m]
